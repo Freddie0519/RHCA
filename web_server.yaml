@@ -42,13 +42,6 @@ parameters:
     description: Name of private subnet into which servers get deployed
     constraints:
       - custom_constraint: neutron.subnet
-  
-  usergroup:
-    type: string
-    default: stackgroup
-    description: add unix group
-
-
 resources:
   web_server:
     type: OS::Nova::Server
@@ -63,10 +56,9 @@ resources:
       user_data:
         str_replace:
           template: |
-            #!/bin/bash
-            groupadd $stackgroup
+            
           params:
-            $stackgroup: { get_param: usergroup }
+            
 
   web_net_port:
     type: OS::Neutron::Port
