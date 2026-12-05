@@ -8,11 +8,11 @@ parameters:
     description: Image used for servers
     constraints:
       - custom_constraint: glance.image
-  instance_name:
+instance_name:
     type: string
     default: web_server
     description: Name for the web server
-  key_name:
+  key_nam:
     type: string
     default: web-keypair
     description: SSH key to connect to the servers
